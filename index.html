@@ -76,7 +76,7 @@
       -webkit-text-fill-color: transparent;
     }
 
-    /* --- PROMO BANNER (2 tombol: WA + Discord) --- */
+    /* --- PROMO BANNER --- */
     .promo-banner {
       flex: 1;
       text-align: center;
@@ -301,6 +301,7 @@
       grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
       gap: 28px;
       margin: 10px 0 40px;
+      perspective: 1200px;
     }
 
     .product-card {
@@ -309,12 +310,14 @@
       border-radius: 24px;
       padding: 24px 22px 22px;
       border: 1px solid rgba(255, 255, 255, 0.06);
-      transition: all 0.3s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+      transition: transform 0.15s ease-out, border-color 0.3s, box-shadow 0.3s;
       display: flex;
       flex-direction: column;
       position: relative;
       cursor: pointer;
       overflow: hidden;
+      transform-style: preserve-3d;
+      will-change: transform;
     }
     .product-card::before {
       content: '';
@@ -328,10 +331,24 @@
       border-radius: 24px;
     }
     .product-card:hover {
-      transform: translateY(-6px);
       border-color: #4b3f7a;
       box-shadow: 0 20px 40px -12px rgba(124, 108, 240, 0.2);
     }
+
+    /* Glare 3D */
+    .product-card .glare {
+      position: absolute;
+      inset: 0;
+      border-radius: 24px;
+      pointer-events: none;
+      background: radial-gradient(circle at 50% 50%, rgba(255,255,255,0.18), transparent 60%);
+      opacity: 0;
+      transition: opacity 0.25s;
+      z-index: 5;
+      mix-blend-mode: screen;
+    }
+    .product-card:hover .glare { opacity: 1; }
+
     .product-card .category-tag {
       position: absolute;
       top: 12px;
@@ -344,38 +361,41 @@
       background: rgba(124, 108, 240, 0.2);
       color: #b8acff;
       letter-spacing: 0.5px;
-      z-index: 1;
+      z-index: 2;
     }
-    .product-card .product-icon {
-      font-size: 2.8rem;
-      color: #7c6cf0;
-      margin-bottom: 8px;
+
+    /* Karakter Roblox */
+    .product-card .roblox-char {
       position: relative;
       z-index: 1;
-      width: 60px;
-      height: 60px;
+      width: 100%;
+      height: 140px;
       display: flex;
       align-items: center;
       justify-content: center;
-      background: rgba(124, 108, 240, 0.1);
-      border-radius: 16px;
-      border: 1px solid rgba(124, 108, 240, 0.2);
-      transition: 0.3s;
+      margin-bottom: 10px;
+      transform: translateZ(30px);
+      transition: transform 0.3s;
     }
-    .product-card:hover .product-icon {
-      background: rgba(124, 108, 240, 0.2);
-      border-color: #7c6cf0;
-      transform: scale(1.05);
+    .product-card .roblox-char img {
+      max-width: 100%;
+      max-height: 100%;
+      object-fit: contain;
+      filter: drop-shadow(0 12px 20px rgba(0, 0, 0, 0.5));
+      border-radius: 12px;
+      transition: transform 0.3s;
     }
-    .product-card .product-icon i {
-      font-size: 1.8rem;
+    .product-card:hover .roblox-char img {
+      transform: scale(1.06);
     }
+
     .product-card h3 {
       font-size: 1.2rem;
       font-weight: 700;
       margin-bottom: 2px;
       position: relative;
       z-index: 1;
+      transform: translateZ(20px);
     }
     .product-card .desc {
       font-size: 0.8rem;
@@ -384,6 +404,7 @@
       flex: 1;
       position: relative;
       z-index: 1;
+      transform: translateZ(15px);
     }
     .product-card .price-row {
       display: flex;
@@ -394,6 +415,7 @@
       margin-top: 4px;
       position: relative;
       z-index: 1;
+      transform: translateZ(20px);
     }
     .product-card .price {
       font-size: 1.3rem;
@@ -421,13 +443,14 @@
       gap: 6px;
       position: relative;
       z-index: 1;
+      transform: translateZ(25px);
     }
     .product-card .btn-select:hover {
-      transform: scale(1.05);
+      transform: translateZ(25px) scale(1.05);
       box-shadow: 0 4px 16px rgba(124, 108, 240, 0.4);
     }
 
-    /* ---------- SBC PREMIUM CARD (tanpa logo) ---------- */
+    /* ---------- SBC PREMIUM CARD ---------- */
     .product-card.sbc-card {
       padding-top: 30px;
       background: linear-gradient(160deg, rgba(24, 20, 48, 0.92), rgba(14, 16, 28, 0.95));
@@ -445,6 +468,7 @@
       height: 4px;
       background: linear-gradient(90deg, #7c6cf0, #b8acff, #6ee7b7);
       opacity: 0.85;
+      z-index: 2;
     }
     .product-card.sbc-card:hover {
       border-color: #7c6cf0;
@@ -458,9 +482,10 @@
       align-items: baseline;
       gap: 6px;
       margin-bottom: 10px;
+      transform: translateZ(25px);
     }
     .sbc-hero .sbc-amount {
-      font-size: 2.4rem;
+      font-size: 2.2rem;
       font-weight: 800;
       letter-spacing: -1px;
       line-height: 1;
@@ -493,6 +518,7 @@
       padding: 4px 12px;
       border-radius: 40px;
       margin-bottom: 10px;
+      transform: translateZ(20px);
     }
     .sbc-meta i {
       color: #6ee7b7;
@@ -1412,7 +1438,7 @@
     // DATA – Products (ELIXIRSTORE)
     // =============================================================
     const PRODUCTS = [
-      // SBC Products (harga kelipatan 8k)
+      // SBC Products
       { id: 'sbc100k', name: 'SBC 100K', desc: 'Via TF on Southbronx', category: 'sbc', icon: 'fa-crown', durations: [{ label: '1x', value: '1x', price: 8000 }] },
       { id: 'sbc200k', name: 'SBC 200K', desc: 'Via TF on Southbronx', category: 'sbc', icon: 'fa-crown', durations: [{ label: '1x', value: '1x', price: 16000 }] },
       { id: 'sbc300k', name: 'SBC 300K', desc: 'Via TF on Southbronx', category: 'sbc', icon: 'fa-crown', durations: [{ label: '1x', value: '1x', price: 24000 }] },
@@ -1445,6 +1471,20 @@
       { id: 'tier2', name: 'Tier 2 - Pink Name', desc: 'Premium Tier Southbronx', category: 'tier', icon: 'fa-gem', durations: [{ label: '1x', value: '1x', price: 250000 }] },
       { id: 'tier3', name: 'Tier 3 - Blue Name', desc: 'Premium Tier Southbronx', category: 'tier', icon: 'fa-gem', durations: [{ label: '1x', value: '1x', price: 350000 }] }
     ];
+
+    // Mapping userId Roblox per produk
+    const ROBLOX_IDS = {
+      sbc100k: 156, sbc200k: 261, sbc300k: 1344, sbc400k: 3056, sbc500k: 607, sbc600k: 811,
+      sbc700k: 1234, sbc800k: 1984, sbc900k: 2019, sbc1jt: 2564, sbc11jt: 3333,
+      sbc12jt: 4444, sbc13jt: 5555, sbc14jt: 6666, sbc15jt: 7777, sbc16jt: 8888, sbc17jt: 9999,
+      marshmallow_harian: 156, marshmallow_bulanan: 261, marshmallow_lifetime: 1344,
+      combat_harian: 3056, combat_bulanan: 607, combat_lifetime: 811, fps_lifetime: 1234,
+      tier1: 1984, tier2: 2019, tier3: 2564
+    };
+
+    function robloxAvatarUrl(id) {
+      return `https://www.roblox.com/headshot-thumbnail/image?userId=${id}&width=150&height=150&format=png`;
+    }
 
     // =============================================================
     // STATE
@@ -1580,14 +1620,16 @@
         const categoryLabel = getCategoryLabel(product.category);
         const defaultDur = product.durations[0];
         const price = defaultDur ? defaultDur.price : 0;
-        const icon = product.icon || getIconForCategory(product.category);
+        const avatar = robloxAvatarUrl(ROBLOX_IDS[product.id] || 156);
 
-        // ===== SBC CARD PREMIUM (tanpa logo) =====
+        // ===== SBC CARD PREMIUM (tanpa logo, dengan karakter Roblox) =====
         if (product.category === 'sbc') {
           const amount = product.name.replace(/^SBC\s*/i, '');
           html += `
             <div class="product-card sbc-card" data-id="${product.id}">
+              <div class="glare"></div>
               <div class="category-tag">${categoryLabel}</div>
+              <div class="roblox-char"><img src="${avatar}" alt="Roblox character" loading="lazy" /></div>
               <div class="sbc-hero">
                 <span class="sbc-amount">${amount}</span>
                 <span class="sbc-unit">SBC</span>
@@ -1605,11 +1647,12 @@
           return;
         }
 
-        // ===== SCRIPT & TIER (tetap) =====
+        // ===== SCRIPT & TIER (dengan karakter Roblox) =====
         html += `
           <div class="product-card" data-id="${product.id}">
+            <div class="glare"></div>
             <div class="category-tag">${categoryLabel}</div>
-            <div class="product-icon"><i class="fas ${icon}"></i></div>
+            <div class="roblox-char"><img src="${avatar}" alt="Roblox character" loading="lazy" /></div>
             <h3>${product.name}</h3>
             <p class="desc">${product.desc}</p>
             <div class="price-row">
@@ -1641,7 +1684,43 @@
         });
       });
 
+      initCardTilt();
       updateAllPrices();
+    }
+
+    // ===== 3D TILT + GLARE =====
+    function initCardTilt() {
+      const cards = document.querySelectorAll('.product-card');
+      const maxTilt = 12;
+
+      cards.forEach(card => {
+        const glare = card.querySelector('.glare');
+
+        card.addEventListener('mousemove', (e) => {
+          const rect = card.getBoundingClientRect();
+          const x = e.clientX - rect.left;
+          const y = e.clientY - rect.top;
+          const cx = rect.width / 2;
+          const cy = rect.height / 2;
+          const rotateY = ((x - cx) / cx) * maxTilt;
+          const rotateX = ((cy - y) / cy) * maxTilt;
+
+          card.style.transform = `rotateX(${rotateX}deg) rotateY(${rotateY}deg) scale(1.03)`;
+
+          if (glare) {
+            const gx = (x / rect.width) * 100;
+            const gy = (y / rect.height) * 100;
+            glare.style.background = `radial-gradient(circle at ${gx}% ${gy}%, rgba(255,255,255,0.22), transparent 60%)`;
+          }
+        });
+
+        card.addEventListener('mouseleave', () => {
+          card.style.transform = '';
+          if (glare) {
+            glare.style.background = 'radial-gradient(circle at 50% 50%, rgba(255,255,255,0.18), transparent 60%)';
+          }
+        });
+      });
     }
 
     function updateAllPrices() {
@@ -1712,7 +1791,7 @@
     });
 
     // =============================================================
-    // TOMBOL "Lanjut ke Pembayaran" → LANGSUNG KE CHECKOUT
+    // TOMBOL "Lanjut ke Pembayaran"
     // =============================================================
     document.getElementById('btnCheckoutNow').addEventListener('click', () => {
       if (!selectedProduct || !selectedDuration) return;
@@ -1904,7 +1983,6 @@
       });
     });
 
-    // Tombol Konfirmasi ke WA
     document.getElementById('confirmWaBtn').addEventListener('click', () => {
       if (cart.length === 0) return;
 
