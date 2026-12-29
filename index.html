@@ -170,7 +170,6 @@
       box-shadow: 0 4px 16px rgba(124, 108, 240, 0.25);
     }
 
-    /* ---------- PRODUCT GRID ---------- */
     .product-grid {
       display: grid;
       grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
@@ -220,7 +219,7 @@
     }
 
     /* ============================================================
-       KARAKTER ROBLOX 3D ELITE (pure CSS, tanpa gambar eksternal)
+       KARAKTER ROBLOX R6 ELITE (SVG proporsional, 3D-ish shading)
        ============================================================ */
     .char-stage {
       position: relative;
@@ -237,10 +236,9 @@
 
     .char-aura {
       position: absolute;
-      width: 130px;
-      height: 130px;
+      width: 140px; height: 140px;
       border-radius: 50%;
-      background: radial-gradient(circle, var(--c1, #7c6cf0) 0%, transparent 65%);
+      background: radial-gradient(circle, var(--accent, #7c6cf0) 0%, transparent 65%);
       opacity: 0.35;
       filter: blur(18px);
       animation: auraPulse 3s ease-in-out infinite;
@@ -252,154 +250,46 @@
 
     .char-floor {
       position: absolute;
-      bottom: 8px;
-      width: 90px;
-      height: 14px;
+      bottom: 6px;
+      width: 100px; height: 14px;
       border-radius: 50%;
-      background: radial-gradient(ellipse, rgba(0,0,0,0.6), transparent 70%);
+      background: radial-gradient(ellipse, rgba(0,0,0,0.65), transparent 70%);
       filter: blur(4px);
     }
 
-    /* Wrapper karakter — bikin blocky 3D */
-    .rbx {
+    .char-svg-wrap {
       position: relative;
-      width: 96px;
-      height: 140px;
+      width: 110px; height: 150px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
       transform-style: preserve-3d;
       animation: charFloat 4s ease-in-out infinite;
-      --c1: #7c6cf0;
-      --c2: #b8acff;
+      filter: drop-shadow(0 10px 18px rgba(0,0,0,0.55));
     }
     @keyframes charFloat {
-      0%, 100% { transform: translateY(0) rotateY(-12deg) rotateX(4deg); }
-      50% { transform: translateY(-6px) rotateY(12deg) rotateX(4deg); }
+      0%, 100% { transform: translateY(0) rotateY(-10deg); }
+      50% { transform: translateY(-6px) rotateY(10deg); }
     }
-    .product-card:hover .rbx {
+    .product-card:hover .char-svg-wrap {
       animation-play-state: paused;
-      transform: rotateY(0deg) rotateX(0deg) translateY(-4px) scale(1.06);
+      transform: rotateY(0deg) translateY(-4px) scale(1.06);
     }
 
-    /* Semua part */
-    .rbx .part {
-      position: absolute;
-      background: linear-gradient(135deg, var(--c2, #b8acff), var(--c1, #7c6cf0));
-      box-shadow:
-        inset 0 0 12px rgba(255,255,255,0.25),
-        inset 0 -8px 14px rgba(0,0,0,0.35),
-        0 6px 14px rgba(0,0,0,0.45);
-      border-radius: 6px;
+    .char-svg-wrap svg {
+      width: 100%;
+      height: 100%;
+      overflow: visible;
     }
 
-    /* Kepala — silinder blocky */
-    .rbx .head {
-      top: 0; left: 50%; transform: translateX(-50%);
-      width: 44px; height: 44px;
-      border-radius: 14px;
-      background: linear-gradient(160deg, #ffd9b3 0%, #f2c79b 55%, #d9a679 100%);
-      box-shadow:
-        inset 0 0 10px rgba(255,255,255,0.35),
-        inset 0 -8px 12px rgba(0,0,0,0.25),
-        0 4px 12px rgba(0,0,0,0.45);
-      z-index: 4;
-      overflow: hidden;
-    }
-    /* Raut muka minimalis (mata + senyum) */
-    .rbx .head::before {
-      content: '';
-      position: absolute;
-      top: 16px; left: 10px;
-      width: 6px; height: 6px;
-      border-radius: 50%;
-      background: #1b1b2f;
-      box-shadow: 18px 0 0 #1b1b2f;
-    }
-    .rbx .head::after {
-      content: '';
-      position: absolute;
-      bottom: 9px; left: 50%;
-      transform: translateX(-50%);
-      width: 16px; height: 6px;
-      border-bottom: 2.5px solid #1b1b2f;
-      border-radius: 0 0 10px 10px;
-      opacity: 0.85;
-    }
-
-    /* Topi / aksesori elit di kepala */
-    .rbx .crown {
-      position: absolute;
-      top: -10px; left: 50%; transform: translateX(-50%);
-      width: 40px; height: 14px;
-      z-index: 6;
-      background: linear-gradient(90deg, var(--c2, #b8acff), var(--c1, #7c6cf0));
-      border-radius: 4px 4px 0 0;
-      clip-path: polygon(0 100%, 0 40%, 15% 65%, 30% 20%, 50% 55%, 70% 20%, 85% 65%, 100% 40%, 100% 100%);
-      box-shadow: 0 0 12px var(--c1, #7c6cf0);
-    }
-
-    /* Torso */
-    .rbx .torso {
-      top: 48px; left: 50%; transform: translateX(-50%);
-      width: 56px; height: 52px;
-      border-radius: 8px;
-      z-index: 3;
-    }
-    /* Logo kecil di dada */
-    .rbx .torso::after {
-      content: '';
-      position: absolute;
-      top: 14px; left: 50%; transform: translateX(-50%);
-      width: 18px; height: 18px;
-      border-radius: 50%;
-      background: rgba(255,255,255,0.85);
-      box-shadow: 0 0 12px rgba(255,255,255,0.6);
-    }
-    .rbx .torso::before {
-      content: '';
-      position: absolute;
-      top: 20px; left: 50%; transform: translateX(-50%) rotate(45deg);
-      width: 9px; height: 9px;
-      background: var(--c1, #7c6cf0);
-      border-radius: 2px;
-    }
-
-    /* Lengan */
-    .rbx .arm {
-      top: 50px;
-      width: 18px; height: 50px;
-      border-radius: 8px;
-      z-index: 2;
-    }
-    .rbx .arm.left  { left: 4px; transform: rotate(4deg); }
-    .rbx .arm.right { right: 4px; transform: rotate(-4deg); }
-
-    /* Kaki */
-    .rbx .leg {
-      top: 100px;
-      width: 22px; height: 40px;
-      border-radius: 6px 6px 8px 8px;
-      z-index: 2;
-      background: linear-gradient(160deg, #2a2f45 0%, #1a1d2c 100%);
-      box-shadow:
-        inset 0 0 8px rgba(255,255,255,0.12),
-        0 6px 10px rgba(0,0,0,0.5);
-    }
-    .rbx .leg.left  { left: 22px; }
-    .rbx .leg.right { right: 22px; }
-
-    /* Varian warna per kategori */
-    .rbx.sbc   { --c1: #7c6cf0; --c2: #c4b5fd; }
-    .rbx.script{ --c1: #10b981; --c2: #6ee7b7; }
-    .rbx.tier  { --c1: #d97706; --c2: #fbbf24; }
-
-    /* Badge kecil "ELITE" di atas karakter */
     .char-badge {
       position: absolute;
-      top: 2px; left: 50%; transform: translateX(-50%);
+      top: 0; left: 50%; transform: translateX(-50%);
       font-size: 0.5rem; font-weight: 800; letter-spacing: 1.5px;
       padding: 3px 10px; border-radius: 40px;
-      background: rgba(0,0,0,0.55);
-      border: 1px solid var(--c1, #7c6cf0);
-      color: var(--c2, #b8acff);
+      background: rgba(0,0,0,0.6);
+      border: 1px solid var(--accent, #7c6cf0);
+      color: #fff;
       text-transform: uppercase;
       backdrop-filter: blur(4px);
       z-index: 10;
@@ -442,6 +332,7 @@
       padding-top: 30px;
       background: linear-gradient(160deg, rgba(24, 20, 48, 0.92), rgba(14, 16, 28, 0.95));
       border: 1px solid rgba(124, 108, 240, 0.22);
+      --accent: #7c6cf0;
     }
     .product-card.sbc-card::before {
       background: linear-gradient(135deg, rgba(124, 108, 240, 0.12), transparent 55%);
@@ -1115,30 +1006,97 @@
       return map[category] || 'fa-cube';
     }
 
-    function getAccentForCategory(category) {
-      const map = { sbc: '#7c6cf0', script: '#10b981', tier: '#fbbf24' };
-      return map[category] || '#7c6cf0';
+    // ============================================================
+    // SVG ROBLOX R6 ASLI (proporsi R6 + shading)
+    // ============================================================
+    function robloxR6SVG(category, skin, shirt, pants) {
+      // Warna default per kategori
+      let cShirt, cShirt2, cPants, cAccent, cAccent2;
+      if (category === 'sbc') {
+        cShirt = '#7c6cf0'; cShirt2 = '#b8acff';
+        cPants = '#1e1b33'; cAccent = '#b8acff'; cAccent2 = '#6ee7b7';
+      } else if (category === 'script') {
+        cShirt = '#10b981'; cShirt2 = '#6ee7b7';
+        cPants = '#0f2e24'; cAccent = '#6ee7b7'; cAccent2 = '#a7f3d0';
+      } else {
+        cShirt = '#d97706'; cShirt2 = '#fbbf24';
+        cPants = '#3a2306'; cAccent = '#fbbf24'; cAccent2 = '#fde68a';
+      }
+      const cSkin = skin || '#f2c79b';
+      const cSkinDark = '#d9a679';
+      const cSkinLight = '#ffe0c2';
+
+      return `
+      <svg viewBox="0 0 120 160" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <linearGradient id="shirt_${category}" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0" stop-color="${cShirt2}"/>
+            <stop offset="1" stop-color="${cShirt}"/>
+          </linearGradient>
+          <linearGradient id="pants_${category}" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0" stop-color="${cPants}"/>
+            <stop offset="1" stop-color="#000"/>
+          </linearGradient>
+          <linearGradient id="skin_${category}" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0" stop-color="${cSkinLight}"/>
+            <stop offset="0.6" stop-color="${cSkin}"/>
+            <stop offset="1" stop-color="${cSkinDark}"/>
+          </linearGradient>
+          <linearGradient id="crown_${category}" x1="0" y1="0" x2="1" y2="0">
+            <stop offset="0" stop-color="${cAccent}"/>
+            <stop offset="1" stop-color="${cAccent2}"/>
+          </linearGradient>
+        </defs>
+
+        <!-- Bayangan lantai -->
+        <ellipse cx="60" cy="150" rx="34" ry="6" fill="rgba(0,0,0,0.55)"/>
+
+        <!-- KAKI R6 (dua balok) -->
+        <rect x="36" y="108" width="20" height="40" rx="3" fill="url(#pants_${category})"/>
+        <rect x="64" y="108" width="20" height="40" rx="3" fill="url(#pants_${category})"/>
+        <rect x="36" y="108" width="20" height="6" rx="3" fill="rgba(255,255,255,0.12)"/>
+        <rect x="64" y="108" width="20" height="6" rx="3" fill="rgba(255,255,255,0.12)"/>
+
+        <!-- LENGAN R6 (dua balok) -->
+        <rect x="18" y="62" width="18" height="46" rx="4" fill="url(#skin_${category})"/>
+        <rect x="84" y="62" width="18" height="46" rx="4" fill="url(#skin_${category})"/>
+        <rect x="18" y="62" width="18" height="8" rx="4" fill="url(#shirt_${category})"/>
+        <rect x="84" y="62" width="18" height="8" rx="4" fill="url(#shirt_${category})"/>
+
+        <!-- TORSO R6 (trapesium blocky) -->
+        <path d="M36 56 L84 56 L86 110 L34 110 Z" fill="url(#shirt_${category})"/>
+        <path d="M36 56 L84 56 L84 62 L36 62 Z" fill="rgba(255,255,255,0.16)"/>
+        <!-- Logo Roblox-esque di dada -->
+        <rect x="54" y="72" width="12" height="12" rx="2" transform="rotate(45 60 78)" fill="rgba(255,255,255,0.9)"/>
+        <rect x="57" y="75" width="6" height="6" rx="1" transform="rotate(45 60 78)" fill="${cShirt}"/>
+
+        <!-- KEPALA R6 (silinder agak bulat) -->
+        <rect x="40" y="16" width="40" height="40" rx="14" fill="url(#skin_${category})"/>
+        <path d="M40 28 Q60 10 80 28 L80 22 Q60 4 40 22 Z" fill="${cSkinDark}" opacity="0.5"/>
+        <!-- Wajah khas Roblox: dua mata + senyum -->
+        <rect x="48" y="32" width="6" height="8" rx="2" fill="#1b1b2f"/>
+        <rect x="66" y="32" width="6" height="8" rx="2" fill="#1b1b2f"/>
+        <path d="M50 46 Q60 54 70 46" stroke="#1b1b2f" stroke-width="2.4" fill="none" stroke-linecap="round"/>
+
+        <!-- Mahkota elite -->
+        <path d="M40 14 L46 4 L54 12 L60 2 L66 12 L74 4 L80 14 L80 18 L40 18 Z" fill="url(#crown_${category})" stroke="rgba(0,0,0,0.25)" stroke-width="0.8"/>
+        <circle cx="60" cy="10" r="2" fill="#fff" opacity="0.9"/>
+        <circle cx="48" cy="12" r="1.4" fill="#fff" opacity="0.8"/>
+        <circle cx="72" cy="12" r="1.4" fill="#fff" opacity="0.8"/>
+      </svg>`;
     }
 
-    // ============================================================
-    // TEMPLATE KARAKTER ROBLOX 3D ELITE (pure CSS)
-    // ============================================================
     function robloxCharHTML(category, badgeText) {
-      const catClass = category === 'sbc' ? 'sbc' : (category === 'script' ? 'script' : 'tier');
+      const accentMap = { sbc: '#7c6cf0', script: '#10b981', tier: '#fbbf24' };
+      const accent = accentMap[category] || '#7c6cf0';
       return `
-        <div class="char-stage">
-          <div class="char-aura"></div>
+        <div class="char-stage" style="--accent:${accent};">
+          <div class="char-aura" style="--accent:${accent};"></div>
           <div class="char-floor"></div>
-          <div class="rbx ${catClass}">
-            <div class="crown"></div>
-            <div class="part head"></div>
-            <div class="part torso"></div>
-            <div class="part arm left"></div>
-            <div class="part arm right"></div>
-            <div class="leg left"></div>
-            <div class="leg right"></div>
+          <div class="char-svg-wrap">
+            ${robloxR6SVG(category)}
           </div>
-          <div class="char-badge">${badgeText}</div>
+          <div class="char-badge" style="--accent:${accent};">${badgeText}</div>
         </div>
       `;
     }
