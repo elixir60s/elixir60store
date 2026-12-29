@@ -223,7 +223,7 @@
       font-style: italic;
     }
 
-    /* ---------- STATS / BADGES (kaya script lama) ---------- */
+    /* ---------- STATS / BADGES ---------- */
     .hero-stats {
       display: flex;
       justify-content: center;
@@ -425,6 +425,82 @@
     .product-card .btn-select:hover {
       transform: scale(1.05);
       box-shadow: 0 4px 16px rgba(124, 108, 240, 0.4);
+    }
+
+    /* ---------- SBC PREMIUM CARD (tanpa logo) ---------- */
+    .product-card.sbc-card {
+      padding-top: 30px;
+      background: linear-gradient(160deg, rgba(24, 20, 48, 0.92), rgba(14, 16, 28, 0.95));
+      border: 1px solid rgba(124, 108, 240, 0.22);
+    }
+    .product-card.sbc-card::before {
+      background: linear-gradient(135deg, rgba(124, 108, 240, 0.12), transparent 55%);
+    }
+    .product-card.sbc-card::after {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 4px;
+      background: linear-gradient(90deg, #7c6cf0, #b8acff, #6ee7b7);
+      opacity: 0.85;
+    }
+    .product-card.sbc-card:hover {
+      border-color: #7c6cf0;
+      box-shadow: 0 22px 45px -14px rgba(124, 108, 240, 0.35);
+    }
+
+    .sbc-hero {
+      position: relative;
+      z-index: 1;
+      display: flex;
+      align-items: baseline;
+      gap: 6px;
+      margin-bottom: 10px;
+    }
+    .sbc-hero .sbc-amount {
+      font-size: 2.4rem;
+      font-weight: 800;
+      letter-spacing: -1px;
+      line-height: 1;
+      background: linear-gradient(135deg, #ffffff, #b8acff 55%, #6ee7b7);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      filter: drop-shadow(0 0 18px rgba(124, 108, 240, 0.25));
+    }
+    .sbc-hero .sbc-unit {
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: #8b93ad;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+    }
+
+    .sbc-meta {
+      position: relative;
+      z-index: 1;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.62rem;
+      font-weight: 700;
+      letter-spacing: 1.2px;
+      text-transform: uppercase;
+      color: #b8acff;
+      background: rgba(124, 108, 240, 0.12);
+      border: 1px solid rgba(124, 108, 240, 0.25);
+      padding: 4px 12px;
+      border-radius: 40px;
+      margin-bottom: 10px;
+    }
+    .sbc-meta i {
+      color: #6ee7b7;
+      font-size: 0.6rem;
+    }
+
+    .product-card.sbc-card .desc {
+      margin-bottom: 14px;
     }
 
     /* ---------- DETAIL MODAL ---------- */
@@ -1184,7 +1260,7 @@
         Pembayaran aman via QRIS dan PayPal. Dipercaya oleh 100+ pelanggan.
       </p>
 
-      <!-- STATS / BADGES (kaya script lama) -->
+      <!-- STATS / BADGES -->
       <div class="hero-stats">
         <div class="stat-item">
           <div class="number">28</div>
@@ -1335,7 +1411,7 @@
     // =============================================================
     // DATA – Products (ELIXIRSTORE)
     // =============================================================
-        const PRODUCTS = [
+    const PRODUCTS = [
       // SBC Products (harga kelipatan 8k)
       { id: 'sbc100k', name: 'SBC 100K', desc: 'Via TF on Southbronx', category: 'sbc', icon: 'fa-crown', durations: [{ label: '1x', value: '1x', price: 8000 }] },
       { id: 'sbc200k', name: 'SBC 200K', desc: 'Via TF on Southbronx', category: 'sbc', icon: 'fa-crown', durations: [{ label: '1x', value: '1x', price: 16000 }] },
@@ -1355,7 +1431,7 @@
       { id: 'sbc16jt', name: 'SBC 1.6JT', desc: 'Via TF on Southbronx', category: 'sbc', icon: 'fa-crown', durations: [{ label: '1x', value: '1x', price: 128000 }] },
       { id: 'sbc17jt', name: 'SBC 1.7JT', desc: 'Via TF on Southbronx', category: 'sbc', icon: 'fa-crown', durations: [{ label: '1x', value: '1x', price: 136000 }] },
 
-      // Script Products (TIDAK diubah)
+      // Script Products
       { id: 'marshmallow_harian', name: 'Marshmallow - Harian', desc: 'Premium Script', category: 'script', icon: 'fa-code', durations: [{ label: '1 Day', value: '1d', price: 13000 }] },
       { id: 'marshmallow_bulanan', name: 'Marshmallow - Bulanan', desc: 'Premium Script', category: 'script', icon: 'fa-code', durations: [{ label: '1 Month', value: '30d', price: 60000 }] },
       { id: 'marshmallow_lifetime', name: 'Marshmallow - Lifetime', desc: 'Premium Script', category: 'script', icon: 'fa-code', durations: [{ label: 'Lifetime', value: 'perm', price: 150000 }] },
@@ -1364,7 +1440,7 @@
       { id: 'combat_lifetime', name: 'Combat - Lifetime', desc: 'Premium Script', category: 'script', icon: 'fa-code', durations: [{ label: 'Lifetime', value: 'perm', price: 200000 }] },
       { id: 'fps_lifetime', name: 'FPS - Lifetime', desc: 'Premium Script', category: 'script', icon: 'fa-code', durations: [{ label: 'Lifetime', value: 'perm', price: 50000 }] },
 
-      // Tier Products (TIDAK diubah)
+      // Tier Products
       { id: 'tier1', name: 'Tier 1 - Green Name', desc: 'Premium Tier Southbronx', category: 'tier', icon: 'fa-gem', durations: [{ label: '1x', value: '1x', price: 150000 }] },
       { id: 'tier2', name: 'Tier 2 - Pink Name', desc: 'Premium Tier Southbronx', category: 'tier', icon: 'fa-gem', durations: [{ label: '1x', value: '1x', price: 250000 }] },
       { id: 'tier3', name: 'Tier 3 - Blue Name', desc: 'Premium Tier Southbronx', category: 'tier', icon: 'fa-gem', durations: [{ label: '1x', value: '1x', price: 350000 }] }
@@ -1506,6 +1582,30 @@
         const price = defaultDur ? defaultDur.price : 0;
         const icon = product.icon || getIconForCategory(product.category);
 
+        // ===== SBC CARD PREMIUM (tanpa logo) =====
+        if (product.category === 'sbc') {
+          const amount = product.name.replace(/^SBC\s*/i, '');
+          html += `
+            <div class="product-card sbc-card" data-id="${product.id}">
+              <div class="category-tag">${categoryLabel}</div>
+              <div class="sbc-hero">
+                <span class="sbc-amount">${amount}</span>
+                <span class="sbc-unit">SBC</span>
+              </div>
+              <div class="sbc-meta"><i class="fas fa-circle"></i> SOUTHBRONX · TF</div>
+              <p class="desc">${product.desc}</p>
+              <div class="price-row">
+                <span class="price" data-base-price="${price}">${formatPrice(price)} <small>${currency}</small></span>
+                <button class="btn-select" data-product='${JSON.stringify(product).replace(/'/g,"&#39;")}'>
+                  <i class="fas fa-chevron-right"></i> Select
+                </button>
+              </div>
+            </div>
+          `;
+          return;
+        }
+
+        // ===== SCRIPT & TIER (tetap) =====
         html += `
           <div class="product-card" data-id="${product.id}">
             <div class="category-tag">${categoryLabel}</div>
