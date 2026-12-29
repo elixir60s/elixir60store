@@ -9,7 +9,6 @@
   <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,600;14..32,700;14..32,800&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
   <style>
-    /* ---------- RESET ---------- */
     * { margin: 0; padding: 0; box-sizing: border-box; }
 
     body {
@@ -34,7 +33,6 @@
       display: flex; flex-direction: column;
     }
 
-    /* ---------- HEADER ---------- */
     header {
       display: flex; justify-content: space-between; align-items: center;
       padding: 16px 0 24px;
@@ -112,7 +110,6 @@
     }
     .nav-actions .login-btn:hover { transform: scale(1.05); box-shadow: 0 4px 20px #7c6cf055; }
 
-    /* ---------- HERO ---------- */
     .hero { text-align: center; padding: 30px 0 20px; }
     .hero h1 { font-size: 3rem; font-weight: 800; letter-spacing: -0.02em; }
     .hero h1 .accent {
@@ -153,7 +150,6 @@
       text-transform: uppercase; letter-spacing: 0.5px; margin-top: 2px;
     }
 
-    /* ---------- FILTER BAR ---------- */
     .filter-bar {
       display: flex; flex-wrap: wrap; justify-content: center;
       gap: 8px 14px; margin: 24px 0 32px;
@@ -223,23 +219,192 @@
       letter-spacing: 0.5px; z-index: 2;
     }
 
-    /* Karakter Roblox */
-    .product-card .roblox-char {
-      position: relative; z-index: 1;
-      width: 100%; height: 150px;
-      display: flex; align-items: center; justify-content: center;
-      margin-bottom: 10px;
-      transform: translateZ(35px);
-      transition: transform 0.3s;
+    /* ============================================================
+       KARAKTER ROBLOX 3D ELITE (pure CSS, tanpa gambar eksternal)
+       ============================================================ */
+    .char-stage {
+      position: relative;
+      z-index: 1;
+      width: 100%;
+      height: 170px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 12px;
+      transform: translateZ(40px);
+      perspective: 600px;
     }
-    .product-card .roblox-char img {
-      max-width: 100%; max-height: 100%;
-      object-fit: contain;
-      filter: drop-shadow(0 14px 22px rgba(0, 0, 0, 0.55));
-      border-radius: 12px;
-      transition: transform 0.3s;
+
+    .char-aura {
+      position: absolute;
+      width: 130px;
+      height: 130px;
+      border-radius: 50%;
+      background: radial-gradient(circle, var(--c1, #7c6cf0) 0%, transparent 65%);
+      opacity: 0.35;
+      filter: blur(18px);
+      animation: auraPulse 3s ease-in-out infinite;
     }
-    .product-card:hover .roblox-char img { transform: scale(1.07); }
+    @keyframes auraPulse {
+      0%, 100% { transform: scale(1); opacity: 0.3; }
+      50% { transform: scale(1.15); opacity: 0.5; }
+    }
+
+    .char-floor {
+      position: absolute;
+      bottom: 8px;
+      width: 90px;
+      height: 14px;
+      border-radius: 50%;
+      background: radial-gradient(ellipse, rgba(0,0,0,0.6), transparent 70%);
+      filter: blur(4px);
+    }
+
+    /* Wrapper karakter — bikin blocky 3D */
+    .rbx {
+      position: relative;
+      width: 96px;
+      height: 140px;
+      transform-style: preserve-3d;
+      animation: charFloat 4s ease-in-out infinite;
+      --c1: #7c6cf0;
+      --c2: #b8acff;
+    }
+    @keyframes charFloat {
+      0%, 100% { transform: translateY(0) rotateY(-12deg) rotateX(4deg); }
+      50% { transform: translateY(-6px) rotateY(12deg) rotateX(4deg); }
+    }
+    .product-card:hover .rbx {
+      animation-play-state: paused;
+      transform: rotateY(0deg) rotateX(0deg) translateY(-4px) scale(1.06);
+    }
+
+    /* Semua part */
+    .rbx .part {
+      position: absolute;
+      background: linear-gradient(135deg, var(--c2, #b8acff), var(--c1, #7c6cf0));
+      box-shadow:
+        inset 0 0 12px rgba(255,255,255,0.25),
+        inset 0 -8px 14px rgba(0,0,0,0.35),
+        0 6px 14px rgba(0,0,0,0.45);
+      border-radius: 6px;
+    }
+
+    /* Kepala — silinder blocky */
+    .rbx .head {
+      top: 0; left: 50%; transform: translateX(-50%);
+      width: 44px; height: 44px;
+      border-radius: 14px;
+      background: linear-gradient(160deg, #ffd9b3 0%, #f2c79b 55%, #d9a679 100%);
+      box-shadow:
+        inset 0 0 10px rgba(255,255,255,0.35),
+        inset 0 -8px 12px rgba(0,0,0,0.25),
+        0 4px 12px rgba(0,0,0,0.45);
+      z-index: 4;
+      overflow: hidden;
+    }
+    /* Raut muka minimalis (mata + senyum) */
+    .rbx .head::before {
+      content: '';
+      position: absolute;
+      top: 16px; left: 10px;
+      width: 6px; height: 6px;
+      border-radius: 50%;
+      background: #1b1b2f;
+      box-shadow: 18px 0 0 #1b1b2f;
+    }
+    .rbx .head::after {
+      content: '';
+      position: absolute;
+      bottom: 9px; left: 50%;
+      transform: translateX(-50%);
+      width: 16px; height: 6px;
+      border-bottom: 2.5px solid #1b1b2f;
+      border-radius: 0 0 10px 10px;
+      opacity: 0.85;
+    }
+
+    /* Topi / aksesori elit di kepala */
+    .rbx .crown {
+      position: absolute;
+      top: -10px; left: 50%; transform: translateX(-50%);
+      width: 40px; height: 14px;
+      z-index: 6;
+      background: linear-gradient(90deg, var(--c2, #b8acff), var(--c1, #7c6cf0));
+      border-radius: 4px 4px 0 0;
+      clip-path: polygon(0 100%, 0 40%, 15% 65%, 30% 20%, 50% 55%, 70% 20%, 85% 65%, 100% 40%, 100% 100%);
+      box-shadow: 0 0 12px var(--c1, #7c6cf0);
+    }
+
+    /* Torso */
+    .rbx .torso {
+      top: 48px; left: 50%; transform: translateX(-50%);
+      width: 56px; height: 52px;
+      border-radius: 8px;
+      z-index: 3;
+    }
+    /* Logo kecil di dada */
+    .rbx .torso::after {
+      content: '';
+      position: absolute;
+      top: 14px; left: 50%; transform: translateX(-50%);
+      width: 18px; height: 18px;
+      border-radius: 50%;
+      background: rgba(255,255,255,0.85);
+      box-shadow: 0 0 12px rgba(255,255,255,0.6);
+    }
+    .rbx .torso::before {
+      content: '';
+      position: absolute;
+      top: 20px; left: 50%; transform: translateX(-50%) rotate(45deg);
+      width: 9px; height: 9px;
+      background: var(--c1, #7c6cf0);
+      border-radius: 2px;
+    }
+
+    /* Lengan */
+    .rbx .arm {
+      top: 50px;
+      width: 18px; height: 50px;
+      border-radius: 8px;
+      z-index: 2;
+    }
+    .rbx .arm.left  { left: 4px; transform: rotate(4deg); }
+    .rbx .arm.right { right: 4px; transform: rotate(-4deg); }
+
+    /* Kaki */
+    .rbx .leg {
+      top: 100px;
+      width: 22px; height: 40px;
+      border-radius: 6px 6px 8px 8px;
+      z-index: 2;
+      background: linear-gradient(160deg, #2a2f45 0%, #1a1d2c 100%);
+      box-shadow:
+        inset 0 0 8px rgba(255,255,255,0.12),
+        0 6px 10px rgba(0,0,0,0.5);
+    }
+    .rbx .leg.left  { left: 22px; }
+    .rbx .leg.right { right: 22px; }
+
+    /* Varian warna per kategori */
+    .rbx.sbc   { --c1: #7c6cf0; --c2: #c4b5fd; }
+    .rbx.script{ --c1: #10b981; --c2: #6ee7b7; }
+    .rbx.tier  { --c1: #d97706; --c2: #fbbf24; }
+
+    /* Badge kecil "ELITE" di atas karakter */
+    .char-badge {
+      position: absolute;
+      top: 2px; left: 50%; transform: translateX(-50%);
+      font-size: 0.5rem; font-weight: 800; letter-spacing: 1.5px;
+      padding: 3px 10px; border-radius: 40px;
+      background: rgba(0,0,0,0.55);
+      border: 1px solid var(--c1, #7c6cf0);
+      color: var(--c2, #b8acff);
+      text-transform: uppercase;
+      backdrop-filter: blur(4px);
+      z-index: 10;
+      white-space: nowrap;
+    }
 
     .product-card h3 {
       font-size: 1.2rem; font-weight: 700; margin-bottom: 2px;
@@ -890,67 +1055,6 @@
       { id: 'tier3', name: 'Tier 3 - Blue Name', desc: 'Premium Tier Southbronx', category: 'tier', icon: 'fa-gem', durations: [{ label: '1x', value: '1x', price: 350000 }] }
     ];
 
-    // =============================================================
-    // ROBLOX AVATAR LOADER (via thumbnails.roblox.com + fallback SVG)
-    // =============================================================
-    const ROBLOX_IDS = {
-      sbc100k: 156, sbc200k: 261, sbc300k: 1344, sbc400k: 3056, sbc500k: 607, sbc600k: 811,
-      sbc700k: 1234, sbc800k: 1984, sbc900k: 2019, sbc1jt: 2564, sbc11jt: 3333,
-      sbc12jt: 4444, sbc13jt: 5555, sbc14jt: 6666, sbc15jt: 7777, sbc16jt: 8888, sbc17jt: 9999,
-      marshmallow_harian: 156, marshmallow_bulanan: 261, marshmallow_lifetime: 1344,
-      combat_harian: 3056, combat_bulanan: 607, combat_lifetime: 811, fps_lifetime: 1234,
-      tier1: 1984, tier2: 2019, tier3: 2564
-    };
-
-    // Fallback: SVG karakter Roblox-style (no external request)
-    function robloxFallbackSVG(color) {
-      const svg = `
-      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 160">
-        <defs>
-          <linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
-            <stop offset="0" stop-color="${color || '#7c6cf0'}"/>
-            <stop offset="1" stop-color="#b8acff"/>
-          </linearGradient>
-        </defs>
-        <rect x="18" y="62" width="84" height="78" rx="16" fill="url(#g)"/>
-        <rect x="30" y="126" width="24" height="28" rx="10" fill="#2a2f45"/>
-        <rect x="66" y="126" width="24" height="28" rx="10" fill="#2a2f45"/>
-        <rect x="10" y="74" width="18" height="52" rx="9" fill="url(#g)"/>
-        <rect x="92" y="74" width="18" height="52" rx="9" fill="url(#g)"/>
-        <rect x="32" y="14" width="56" height="52" rx="18" fill="#f2c79b"/>
-        <rect x="30" y="10" width="60" height="18" rx="9" fill="#3b2a6b"/>
-        <circle cx="47" cy="40" r="4" fill="#1b1b2f"/>
-        <circle cx="73" cy="40" r="4" fill="#1b1b2f"/>
-        <path d="M48 54 Q60 62 72 54" stroke="#1b1b2f" stroke-width="3" fill="none" stroke-linecap="round"/>
-      </svg>`;
-      return 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svg);
-    }
-
-    const avatarCache = {};
-
-    async function loadRobloxAvatar(userId, imgEl, accent) {
-      if (avatarCache[userId]) {
-        imgEl.src = avatarCache[userId];
-        return;
-      }
-      try {
-        const res = await fetch(
-          `https://thumbnails.roblox.com/v1/users/avatar-headshot?userIds=${userId}&size=150x150&format=Png&isCircular=false`
-        );
-        if (!res.ok) throw new Error('HTTP ' + res.status);
-        const data = await res.json();
-        const target = data.data && data.data[0] && data.data[0].imageUrl;
-        if (!target) throw new Error('no imageUrl');
-        avatarCache[userId] = target;
-        imgEl.src = target;
-      } catch (err) {
-        imgEl.src = robloxFallbackSVG(accent);
-      }
-    }
-
-    // =============================================================
-    // STATE
-    // =============================================================
     let currentUser = localStorage.getItem('elixir_user') || null;
     let currency = 'IDR';
     let exchangeRate = 17000;
@@ -1012,8 +1116,31 @@
     }
 
     function getAccentForCategory(category) {
-      const map = { sbc: '#7c6cf0', script: '#6ee7b7', tier: '#fbbf24' };
+      const map = { sbc: '#7c6cf0', script: '#10b981', tier: '#fbbf24' };
       return map[category] || '#7c6cf0';
+    }
+
+    // ============================================================
+    // TEMPLATE KARAKTER ROBLOX 3D ELITE (pure CSS)
+    // ============================================================
+    function robloxCharHTML(category, badgeText) {
+      const catClass = category === 'sbc' ? 'sbc' : (category === 'script' ? 'script' : 'tier');
+      return `
+        <div class="char-stage">
+          <div class="char-aura"></div>
+          <div class="char-floor"></div>
+          <div class="rbx ${catClass}">
+            <div class="crown"></div>
+            <div class="part head"></div>
+            <div class="part torso"></div>
+            <div class="part arm left"></div>
+            <div class="part arm right"></div>
+            <div class="leg left"></div>
+            <div class="leg right"></div>
+          </div>
+          <div class="char-badge">${badgeText}</div>
+        </div>
+      `;
     }
 
     function updateCartUI() {
@@ -1061,9 +1188,6 @@
       updateCartUI();
     }
 
-    // =============================================================
-    // RENDER PRODUCTS
-    // =============================================================
     function renderProducts() {
       const filtered = currentFilter === 'all' ?
         PRODUCTS :
@@ -1080,18 +1204,15 @@
         const categoryLabel = getCategoryLabel(product.category);
         const defaultDur = product.durations[0];
         const price = defaultDur ? defaultDur.price : 0;
-        const accent = getAccentForCategory(product.category);
-        const fallback = robloxFallbackSVG(accent);
 
         if (product.category === 'sbc') {
           const amount = product.name.replace(/^SBC\s*/i, '');
+          const badge = 'ELITE · ' + amount;
           html += `
             <div class="product-card sbc-card" data-id="${product.id}">
               <div class="glare"></div>
               <div class="category-tag">${categoryLabel}</div>
-              <div class="roblox-char">
-                <img src="${fallback}" data-userid="${ROBLOX_IDS[product.id] || 156}" data-accent="${accent}" alt="${product.name}" loading="lazy" />
-              </div>
+              ${robloxCharHTML('sbc', badge)}
               <div class="sbc-hero">
                 <span class="sbc-amount">${amount}</span>
                 <span class="sbc-unit">SBC</span>
@@ -1109,13 +1230,12 @@
           return;
         }
 
+        const badge = product.category === 'script' ? 'PREMIUM' : 'VIP TIER';
         html += `
           <div class="product-card" data-id="${product.id}">
             <div class="glare"></div>
             <div class="category-tag">${categoryLabel}</div>
-            <div class="roblox-char">
-              <img src="${fallback}" data-userid="${ROBLOX_IDS[product.id] || 156}" data-accent="${accent}" alt="${product.name}" loading="lazy" />
-            </div>
+            ${robloxCharHTML(product.category, badge)}
             <h3>${product.name}</h3>
             <p class="desc">${product.desc}</p>
             <div class="price-row">
@@ -1128,16 +1248,6 @@
         `;
       });
       grid.innerHTML = html;
-
-      // Load real Roblox avatars (async)
-      grid.querySelectorAll('.roblox-char img').forEach(img => {
-        const uid = img.dataset.userid;
-        const accent = img.dataset.accent;
-        loadRobloxAvatar(uid, img, accent);
-        img.addEventListener('error', () => {
-          img.src = robloxFallbackSVG(accent);
-        }, { once: true });
-      });
 
       grid.querySelectorAll('.btn-select').forEach(btn => {
         btn.addEventListener('click', (e) => {
@@ -1161,7 +1271,6 @@
       updateAllPrices();
     }
 
-    // ===== 3D TILT + GLARE =====
     function initCardTilt() {
       const cards = document.querySelectorAll('.product-card');
       const maxTilt = 12;
@@ -1206,9 +1315,6 @@
       updateCartUI();
     }
 
-    // =============================================================
-    // DETAIL MODAL
-    // =============================================================
     function openDetailModal(product) {
       selectedProduct = product;
       selectedDuration = product.durations[0];
